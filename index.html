@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nền tảng review khóa học — Chia sẻ trải nghiệm học tập của bạn">
+    <title>Course Review — Đánh giá khóa học</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">CourseReview</span>
+            </a>
+            <nav class="nav">
+                <a href="#courses" class="nav-link">Khóa học</a>
+                <a href="#about" class="nav-link">Giới thiệu</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Đánh giá khóa học<br><span class="gradient-text">từ cộng đồng</span></h1>
+            <p class="hero-subtitle">Chia sẻ trải nghiệm học tập thật sự. Tìm khóa học phù hợp dựa trên đánh giá từ những người đã học.</p>
+            <div class="hero-search">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Tìm khóa học theo tên, giảng viên...">
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="statCourses">0</span>
+                    <span class="stat-label">Khóa học</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="statReviews">0</span>
+                    <span class="stat-label">Đánh giá</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="statAvg">0</span>
+                    <span class="stat-label">Điểm TB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="filter-section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Khóa học</h2>
+                <p class="section-desc">Chọn danh mục để lọc khóa học</p>
+            </div>
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-category="all">Tất cả</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Rendered by JS -->
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <p>😕 Không tìm thấy khóa học nào phù hợp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">✍️</div>
+                    <h3>Viết review</h3>
+                    <p>Chia sẻ trải nghiệm thật sự của bạn về khóa học đã tham gia.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⭐</div>
+                    <h3>Đánh giá sao</h3>
+                    <p>Chấm điểm từ 1-5 sao giúp mọi người nhanh chóng so sánh.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🔍</div>
+                    <h3>Tìm kiếm</h3>
+                    <p>Lọc và tìm khóa học theo tên, giảng viên hoặc chủ đề.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 CourseReview. Dữ liệu lưu trên trình duyệt của bạn.</p>
+        </div>
+    </footer>
+
+    <!-- Course Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="courseModal">
+            <button class="modal-close" id="modalClose" aria-label="Đóng">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="modal-header" id="modalHeader">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <span class="modal-instructor" id="modalInstructor"></span>
+                    <span class="modal-rating-summary" id="modalRatingSummary"></span>
+                </div>
+                <p class="modal-desc" id="modalDesc"></p>
+            </div>
+
+            <!-- Review Form -->
+            <div class="review-form-section">
+                <h3 class="form-title">Viết đánh giá của bạn</h3>
+                <form id="reviewForm" class="review-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reviewAuthor">Tên của bạn</label>
+                            <input type="text" id="reviewAuthor" placeholder="Nhập tên..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Đánh giá</label>
+                            <div class="star-picker" id="starPicker">
+                                <button type="button" class="star-btn" data-rating="1" aria-label="1 sao">★</button>
+                                <button type="button" class="star-btn" data-rating="2" aria-label="2 sao">★</button>
+                                <button type="button" class="star-btn" data-rating="3" aria-label="3 sao">★</button>
+                                <button type="button" class="star-btn" data-rating="4" aria-label="4 sao">★</button>
+                                <button type="button" class="star-btn" data-rating="5" aria-label="5 sao">★</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewContent">Nội dung đánh giá</label>
+                        <textarea id="reviewContent" rows="4" placeholder="Chia sẻ trải nghiệm của bạn về khóa học này..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnSubmitReview">
+                        <span>Gửi đánh giá</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m22 2-7 20-4-9-9-4z"></path>
+                            <path d="M22 2 11 13"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="reviews-section">
+                <h3 class="reviews-title">Đánh giá (<span id="reviewCount">0</span>)</h3>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Rendered by JS -->
+                </div>
+                <div class="no-reviews" id="noReviews">
+                    <p>Chưa có đánh giá nào. Hãy là người đầu tiên! 🎉</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-msg" id="toastMsg"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
